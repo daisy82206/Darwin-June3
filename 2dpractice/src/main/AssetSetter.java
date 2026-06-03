@@ -1,0 +1,79 @@
+package main;
+
+import object.Box;
+import darwin1.player;
+
+public class AssetSetter {
+    GamePanel gp;
+
+    public AssetSetter(GamePanel gp) {
+        this.gp = gp;
+    }
+
+    public void setObjects(int stageLevel) {
+        for(int i = 0; i < gp.objBox.length; i++) gp.objBox[i] = null;
+        for(int i = 0; i < gp.objUmb.length; i++) gp.objUmb[i] = null;
+        for(int i = 0; i < gp.objCoin.length; i++) gp.objCoin[i] = null;
+        for(int i = 0; i < gp.objFlag.length; i++) gp.objFlag[i] = null;
+
+        if (gp.tileM != null) {
+            gp.tileM.loadMap(stageLevel);
+        }
+
+        int boxHeight = gp.tileSize * 2; 
+        double surfaceY = player.groundY + gp.tileSize; 
+
+        if (stageLevel == 1) {
+            gp.currentStage = new environment.Stage1Seaside(gp);
+            
+            // ✨ I-play ang background music para sa Stage 1!
+            gp.stopMusic(); // Patayin muna yung luma kung sakaling meron
+            gp.playMusic(0); // I-play ang soundURL[0] na "stage1_bgm.wav"
+
+            gp.objBox[0] = new Box(500, (int)(surfaceY - boxHeight), gp.tileSize, true);
+            gp.objBox[1] = new Box(1002, (int)(surfaceY - boxHeight), gp.tileSize, false);
+            gp.objBox[2] = new Box(1002, (int)(surfaceY - (boxHeight * 2)), gp.tileSize, false);
+            gp.objBox[3] = new Box(2000, (int)(surfaceY - boxHeight), gp.tileSize, false);
+            gp.objBox[4] = new Box(3400, (int)(surfaceY - boxHeight), gp.tileSize, false);
+            gp.objBox[5] = new Box(3470, (int)(surfaceY - boxHeight * 2), gp.tileSize, false);
+            gp.objBox[6] = new Box(3550, (int)(surfaceY - boxHeight), gp.tileSize, false);
+            gp.objBox[7] = new Box(2850, (int)(surfaceY - boxHeight), gp.tileSize, false);
+            
+            gp.objUmb[0] = new object.Umbrella(3000, 580, (int)(gp.tileSize * 1.2));
+            gp.objUmb[1] = new object.Umbrella(4270, 270, gp.tileSize);
+            
+            gp.objCoin[0] = new object.Coin(gp, 1000, (int)(surfaceY - gp.tileSize * 5.5));
+            gp.objCoin[1] = new object.Coin(gp, 1320, (int)(surfaceY - gp.tileSize * 6.7));
+            gp.objCoin[2] = new object.Coin(gp, 1390, (int)(surfaceY - gp.tileSize * 6.7));
+            gp.objCoin[3] = new object.Coin(gp, 1460, (int)(surfaceY - gp.tileSize * 6.7));
+            gp.objCoin[4] = new object.Coin(gp, 1280, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[5] = new object.Coin(gp, 1350, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[6] = new object.Coin(gp, 1420, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[7] = new object.Coin(gp, 1890, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[8] = new object.Coin(gp, 2000, (int)(surfaceY - gp.tileSize * 3.5));
+            gp.objCoin[9] = new object.Coin(gp, 2900, (int)(surfaceY - gp.tileSize * 4.9));
+            gp.objCoin[10] = new object.Coin(gp, 2970, (int)(surfaceY - gp.tileSize * 5.8));
+            gp.objCoin[11] = new object.Coin(gp, 3040, (int)(surfaceY - gp.tileSize * 5.3));
+            gp.objCoin[12] = new object.Coin(gp, 3480, (int)(surfaceY - gp.tileSize * 5.5));
+            gp.objCoin[13] = new object.Coin(gp, 3900, (int)(surfaceY - gp.tileSize * 6.7));
+            gp.objCoin[14] = new object.Coin(gp, 3970, (int)(surfaceY - gp.tileSize * 6.7));
+            gp.objCoin[15] = new object.Coin(gp, 3970, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[16] = new object.Coin(gp, 4040, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[17] = new object.Coin(gp, 4110, (int)(surfaceY - gp.tileSize * 1.5));
+            gp.objCoin[18] = new object.Coin(gp, 4200, (int)(surfaceY - gp.tileSize * 9.7));
+            gp.objCoin[19] = new object.Coin(gp, 4270, (int)(surfaceY - gp.tileSize * 9.4));
+            gp.objCoin[20] = new object.Coin(gp, 4345, (int)(surfaceY - gp.tileSize * 8.7));
+            gp.objCoin[21] = new object.Coin(gp, 4040, (int)(surfaceY - gp.tileSize * 6.7));
+            
+            gp.objFlag[0] = new object.Flag(gp, 5700, (int)(surfaceY - (gp.tileSize * 2)));
+        }
+        else if (stageLevel == 2) {
+            gp.currentStage = new environment.Stage2Forest(gp);
+            
+            // Patayin muna ang music habang wala ka pang forest BGM
+            gp.stopMusic(); 
+            
+            gp.objFlag[0] = new object.Flag(gp, 4150, (int)(surfaceY - (gp.tileSize * 2)));
+        }
+    }
+}
